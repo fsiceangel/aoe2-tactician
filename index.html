@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AoE2 战术参谋 · 帝国时代文明速查</title>
+  <meta name="description" content="选民族 + 选地图，秒查精简科技树、对面会怎么打你、我方推荐打法与开局攻略。写给低分段群友。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚔️</div>
+      <div>
+        <h1>AoE2 战术参谋</h1>
+        <p class="sub">帝国时代 · 文明速查 / 开局攻略（低分段友好）</p>
+      </div>
+    </div>
+    <div class="map-tabs" id="mapTabs" role="tablist">
+      <button class="map-tab active" data-map="arabia">阿拉伯</button>
+      <button class="map-tab" data-map="arena">竞技场</button>
+      <button class="map-tab" data-map="blackforest">黑森林</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 模式：单挑 / 团队对位 -->
+    <section class="mode-bar">
+      <div class="seg" id="modeSeg">
+        <button class="seg-btn active" data-mode="solo">⚔️ 单挑 1v1</button>
+        <button class="seg-btn" data-mode="team">👥 团队对位</button>
+      </div>
+      <div class="seg pos-seg hidden" id="posSeg">
+        <button class="seg-btn active" data-pos="pocket">🛡️ 中卫 pocket</button>
+        <button class="seg-btn" data-pos="flank">⚔️ 边卫 flank</button>
+      </div>
+    </section>
+
+    <!-- 选民族 -->
+    <section class="picker-bar">
+      <div class="picker-label">选择你的文明</div>
+      <button id="civPickerBtn" class="civ-picker-btn">
+        <img id="civPickerImg" class="civ-emblem-sm" alt="" />
+        <span id="civPickerName">点击选择文明…</span>
+        <span class="caret">▾</span>
+      </button>
+      <div class="picker-hint" id="mapHint"></div>
+    </section>
+
+    <!-- 民族选择面板 -->
+    <div id="civModal" class="modal hidden">
+      <div class="modal-inner">
+        <div class="modal-head">
+          <input id="civSearch" placeholder="搜索文明（中文/英文/拼音首字母）…" autocomplete="off">
+          <button id="civModalClose" class="icon-btn">✕</button>
+        </div>
+        <div id="civGrid" class="civ-grid"></div>
+      </div>
+    </div>
+
+    <!-- 结果 -->
+    <section id="result" class="result hidden"></section>
+    <section id="empty" class="empty">
+      <p>👆 先在上方选一个文明，并选择地图（阿拉伯 / 竞技场 / 黑森林）。</p>
+      <p class="empty-sub">默认资源布局：8 羊 + 2 猪 +（3 鹿 或 6 鸡）。其中 6 鸡开局食物最少、最穷，下面的开局都按这个最穷情况配；若吃 3 鹿会更宽裕，可适当多转农民。</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    数据来源：<a href="https://github.com/SiegeEngineers/aoe2techtree" target="_blank" rel="noopener">SiegeEngineers/aoe2techtree</a>
+    · 文明加成为游戏内官方中文文本 · 策略/开局为社区经验，仅供低分段参考，按实战灵活调整。
+  </footer>
+
+  <script src="data/civdata.js"></script>
+  <script src="data/buildorders.js"></script>
+  <script src="data/strategy.js"></script>
+  <script src="data/team.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
